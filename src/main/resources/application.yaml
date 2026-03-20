@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: limit-template-source
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+  docker:
+    compose:
+      enabled: true
+
+## OTLP TRACING
+management:
+  tracing:
+    sampling:
+      probability: 1.0 # 100% request được trace (dev), prod nên giảm
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+server:
+  shutdown: immediate
+logging:
+  level:
+    kk.dev: INFO
+    org.springframework.boot.opentelemetry.autoconfigure: DEBUG
+    org.springframework.boot.docker.compose: DEBUG

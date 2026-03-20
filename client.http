@@ -1,0 +1,10 @@
+### GET request to example server
+GET http://localhost:8080/api/home
+###
+GET http://localhost:8080/api/home/greet/{{$random.uuid}}
+###
+GET http://localhost:8080/api/home/slow
+###
+GET http://localhost:8080/api/demo
+### RESILIENCE4J
+GET http://localhost:8080/api/resilience4j
